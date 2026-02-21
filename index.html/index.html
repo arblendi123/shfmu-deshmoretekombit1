@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="sq" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shkolla "Dëshmorët e Kombit" – Ngucat</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+    
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background-color: #fafafa;
+    }
+    
+    .app-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: #ffffff;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #cc0000, #8b0000);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+    }
+    
+    .logo-icon i {
+      font-size: 1.8rem;
+      color: #ffffff;
+    }
+    
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .logo-text span {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+    
+    /* Navigation */
+    nav {
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 0.5rem;
+    }
+    
+    .nav-menu a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    
+    .nav-menu a:hover {
+      background: rgba(204, 0, 0, 0.8);
+      transform: translateY(-2px);
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.92), rgba(139, 0, 0, 0.88)), 
+                  url('data:image/svg+xml,<svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      color: #ffffff;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #cc0000, #8b0000);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(204, 0, 0, 0.5);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+    
+    .btn-secondary:hover {
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+    
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #1a1a1a;
+      margin-bottom: 0.5rem;
+    }
+    
+    .section-title .underline {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #cc0000, #8b0000);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    
+    /* About Section */
+    .about {
+      background: #ffffff;
+    }
+    
+    .about-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .about-image {
+      background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .about-image svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+    
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+    
+    .about-text p {
+      color: #444;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #cc0000;
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    /* Programs Section */
+    .programs {
+      background: linear-gradient(180deg, #f8f8f8, #f0f0f0);
+    }
+    
+    .programs-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .program-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #eee;
+    }
+    
+    .program-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+    
+    .program-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #cc0000, #8b0000);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .program-icon i {
+      font-size: 2rem;
+      color: #ffffff;
+    }
+    
+    .program-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+    
+    .program-card p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    
+    /* News Section */
+    .news {
+      background: #ffffff;
+    }
+    
+    .news-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    
+    .news-card {
+      background: #f8f8f8;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+    
+    .news-image {
+      height: 180px;
+      background: linear-gradient(135deg, #cc0000, #8b0000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .news-image i {
+      font-size: 3rem;
+      color: rgba(255,255,255,0.3);
+    }
+    
+    .news-content {
+      padding: 1.5rem;
+    }
+    
+    .news-date {
+      font-size: 0.85rem;
+      color: #cc0000;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .news-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #1a1a1a;
+      margin-bottom: 0.75rem;
+    }
+    
+    .news-content p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+    
+    /* Contact Section */
+    .contact {
+      background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+      color: #ffffff;
+    }
+    
+    .contact .section-title h2 {
+      color: #ffffff;
+    }
+    
+    .contact-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 3rem;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    
+    .contact-item i {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #cc0000, #8b0000);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .contact-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .contact-item p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+    
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #cc0000;
+    }
+    
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    /* Footer */
+    footer {
+      background: #0d0d0d;
+      color: #ffffff;
+      padding: 3rem 2rem 1.5rem;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-section h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #cc0000;
+    }
+    
+    .footer-section p,
+    .footer-section li {
+      opacity: 0.8;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-section a:hover {
+      color: #cc0000;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: #cc0000;
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .footer-bottom p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+    
+    /* Mobile Styles */
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 0.5rem 0;
+      }
+      
+      .logo-text h1 {
+        font-size: 1.2rem;
+      }
+      
+      .nav-toggle {
+        display: block;
+      }
+      
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1a1a1a;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      }
+      
+      .nav-menu.active {
+        display: flex;
+      }
+      
+      .nav-menu a {
+        padding: 1rem;
+        border-radius: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+      
+      section {
+        padding: 3rem 1.5rem;
+      }
+      
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      
+      .stats-row {
+        justify-content: center;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper"><!-- Header -->
+   <header>
+    <div class="header-content">
+     <div class="logo">
+      <div class="logo-icon"><i class="fas fa-graduation-cap"></i>
+      </div>
+      <div class="logo-text">
+       <h1 id="school-name">" SHFMU "Dëshmorët e Kombit" "</h1><span>Ngucat</span>
+      </div>
+     </div>
+     <nav><button class="nav-toggle" onclick="toggleMenu()" aria-label="Toggle menu"> <i class="fas fa-bars"></i> </button>
+      <ul class="nav-menu" id="navMenu">
+       <li><a href="#kryefaqja">Kryefaqja</a></li>
+       <li><a href="#rreth-nesh">Rreth Nesh</a></li>
+       <li><a href="#programet">Programet</a></li>
+       <li><a href="#lajmet">Lajmet</a></li>
+       <li><a href="#kontakti">Kontakti</a></li>
+      </ul>
+     </nav>
+    </div>
+   </header><!-- Hero Section -->
+   <section class="hero" id="kryefaqja">
+    <div class="hero-content">
+     <h2 id="hero-title">Mirë se vini në Shkollën Tonë</h2>
+     <p id="hero-subtitle">Duke formuar mendjet e së ardhmes me dije, vlera dhe përkushtim për kombin</p>
+     <div class="hero-buttons"><a href="#rreth-nesh" class="btn btn-primary"> <i class="fas fa-info-circle"></i> Mëso Më Shumë </a> <a href="#kontakti" class="btn btn-secondary"> <i class="fas fa-envelope"></i> Na Kontaktoni </a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section class="about" id="rreth-nesh">
+    <div class="section-title">
+     <h2>Rreth Nesh</h2>
+     <div class="underline"></div>
+    </div>
+    <div class="about-grid">
+     <div class="about-image">
+      <div class="about-image">
+  <img src="images/shkolla.jpg" alt=" SHFMU "Dëshmorët e Kombit" – Ngucat" class="school-photo">
+</div>
+
+       </text>
+      </svg>
+     </div>
+     <div class="about-text">
+      <h3>Shkolla "Dëshmorët e Kombit" – Ngucat</h3>
+      <p>Shkolla jonë ka një histori të pasur në arsimimin e brezave të rinj. Me një staf të përkushtuar dhe mjedise moderne mësimore, ne synojmë t'i përgatisim nxënësit për sfidat e së ardhmes.</p>
+      <p>Vlerat tona përfshijnë përsosmërinë akademike, respektin, bashkëpunimin dhe dashurinë për kombin. Ne besojmë se çdo fëmijë ka potencialin për të arritur gjëra të mëdha.</p>
+      <div class="stats-row">
+       <div class="stat-item">
+        <div class="stat-number">
+         500+
+        </div>
+        <div class="stat-label">
+         Nxënës
+        </div>
+       </div>
+       <div class="stat-item">
+        <div class="stat-number">
+         35
+        </div>
+        <div class="stat-label">
+         Mësues
+        </div>
+       </div>
+       <div class="stat-item">
+        <div class="stat-number">
+         50+
+        </div>
+        <div class="stat-label">
+         Vite Histori
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Programs Section -->
+   <section class="programs" id="programet">
+    <div class="section-title">
+     <h2>Programet Tona</h2>
+     <div class="underline"></div>
+    </div>
+    <div class="programs-grid">
+     <div class="program-card">
+      <div class="program-icon"><i class="fas fa-book-open"></i>
+      </div>
+      <h3>Arsimi Fillor</h3>
+      <p>Program gjithëpërfshirës për klasat 1-5 që ndërton bazat e forta të dijes dhe aftësive jetësore.</p>
+     </div>
+     <div class="program-card">
+      <div class="program-icon"><i class="fas fa-flask"></i>
+      </div>
+      <h3>Arsimi i mesëm i ulët</h3>
+      <p>Program gjithëpërfshirës për klasat 6-9. Laboratorë modern dhe eksperimente praktike për të zgjuar kureshtjen shkencore të nxënësve.Në Fizikë,Kimi,Biologji,Gjeografi,Histori e shumë,e shumë tjera.</p>
+     </div>
+     <div class="program-card">
+      <div class="program-icon"><i class="fas fa-palette"></i>
+      </div>
+      <h3>Artet dhe Kultura</h3>
+      <p>Programe të muzikës, artit vizual dhe vallëzimit për të zhvilluar kreativitetin dhe shprehjen artistike.</p>
+     </div>
+     <div class="program-card">
+      <div class="program-icon"><i class="fas fa-futbol"></i>
+      </div>
+      <h3>Edukimi Fizik</h3>
+      <p>Aktivitete sportive dhe fizike që promovojnë shëndetin, punën ekipore dhe frymën sportive.</p>
+     </div>
+     <div class="program-card">
+      <div class="program-icon"><i class="fas fa-laptop-code"></i>
+      </div>
+      <h3>Teknologjia</h3>
+      <p>Njohuri kompjuterike dhe programimi bazë për t'i përgatitur nxënësit për epokën dixhitale.</p>
+     </div>
+     <div class="program-card">
+      <div class="program-icon"><i class="fas fa-globe"></i>
+      </div>
+      <h3>Gjuhët e Huaja</h3>
+      <p>Mësimi i gjuhëve të huaja për të hapur horizonte të reja dhe mundësi ndërkombëtare.</p>
+     </div>
+    </div>
+   </section><!-- News Section -->
+   <section class="news" id="lajmet">
+    <div class="section-title">
+     <h2>Lajmet e Fundit</h2>
+     <div class="underline"></div>
+    </div>
+    <div class="news-grid">
+     <article class="news-card">
+      <div class="news-image"><i class="fas fa-trophy"></i>
+      </div>
+      <div class="news-content"><span class="news-date">18 shkurt 2026</span>
+       <h3>Garat e Diturisë</h3><img src="images/gara1shfmu.jpg" alt="">
+       <p>Nxënësi ynë Andi Elshani ka fituar vendin e parë në Garat e diturisë të mbajtura në shkollën Mehmet Akif-Prizren.</p>
+      </div>
+     </article>
+     <article class="news-card">
+      <div class="news-image"><i class="fas fa-trophy"></i>
+      </div>
+      <div class="news-content"><span class="news-date">18 shkurt 2026</span>
+       <h3>Olimpiada e KIMIS-ë</h3><img src="images/garakimis.jpg" alt="">
+       <p>Në Olimpiadën e Kimisë nxënsi ynë Erdi Krasniqi fitues i vendit të tretë për klasën e VII në shkollën Mehmet Akif - Prizren.</p>
+      </div>
+     </article>
+     <article class="news-card">
+      <div class="news-image"><i class="fas fa-theater-masks"></i>
+      </div>
+      <div class="news-content"><span class="news-date">17 shkurt 2026</span>
+       <h3>Festa e 17 shkurtit</h3><img src="images/17shkurti.jpg" alt="">
+       <p>Festa e 17 shkurtit u mbajt me sukses me pjesëmarrjen e nxënësve, mësuesve dhe prindërve. Faleminderit të gjithëve!</p>
+      </div>
+     </article>
+    </div>
+   </section><!-- Contact Section -->
+   <section class="contact" id="kontakti">
+    <div class="section-title">
+     <h2>Na Kontaktoni</h2>
+     <div class="underline"></div>
+    </div>
+    <div class="contact-grid">
+     <div class="contact-info">
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i>
+       <div>
+        <h4>Adresa</h4>
+        <p>Fshati Ngucat, Malishevë, Kosovë</p>
+       </div>
+      </div>
+      <div class="contact-item"><i class="fas fa-phone-alt"></i>
+       <div>
+        <h4>Telefon</h4>
+        <p>+383 44 297 954</p>
+       </div>
+      </div>
+      <div class="contact-item"><i class="fas fa-envelope"></i>
+       <div>
+        <h4>Email</h4>
+        <p>info@shkolla-ngucat.edu.ks</p>
+       </div>
+      </div>
+      <div class="contact-item"><i class="fas fa-clock"></i>
+       <div>
+        <h4>Orari</h4>
+        <p>E Hënë - E Premte: 08:00 - 16:00</p>
+       </div>
+      </div>
+     </div>
+     <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group"><label for="name">Emri i Plotë</label> <input type="text" id="name" placeholder="Shkruani emrin tuaj" required>
+      </div>
+      <div class="form-group"><label for="email">Email</label> <input type="email" id="email" placeholder="Shkruani email-in tuaj" required>
+      </div>
+      <div class="form-group"><label for="message">Mesazhi</label> <textarea id="message" placeholder="Shkruani mesazhin tuaj" required></textarea>
+      </div><button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"> <i class="fas fa-paper-plane"></i> Dërgo Mesazhin </button>
+     </form>
+    </div>
+   </section><!-- Footer -->
+   <footer>
+    <div class="footer-content">
+     <div class="footer-section">
+      <h4>Shkolla Jonë</h4>
+      <p>Shkolla "Dëshmorët e Kombit" – Ngucat është e përkushtuar për të ofruar arsim cilësor dhe për të formuar qytetarë të përgjegjshëm.</p>
+      <div class="social-links"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a> <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a> <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+     </div>
+     <div class="footer-section">
+      <h4>Lidhje të Shpejta</h4>
+      <ul>
+       <li><a href="#kryefaqja">Kryefaqja</a></li>
+       <li><a href="#rreth-nesh">Rreth Nesh</a></li>
+       <li><a href="#programet">Programet</a></li>
+       <li><a href="#lajmet">Lajmet</a></li>
+       <li><a href="#kontakti">Kontakti</a></li>
+      </ul>
+     </div>
+     <div class="footer-section">
+      <h4>Orari Mësimor</h4>
+      <ul>
+       <li>E Hënë - E Premte</li>
+       <li>Ora 08:00 - 14:00</li>
+       <li>Pushimi: 10:30 - 11:00</li>
+      </ul>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p>© 2025 Shkolla "Dëshmorët e Kombit" – Ngucat. Të gjitha të drejtat e rezervuara.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      school_name: '"Dëshmorët e Kombit"',
+      hero_title: 'Mirë se vini në Shkollën Tonë',
+      hero_subtitle: 'Duke formuar mendjet e së ardhmes me dije, vlera dhe përkushtim për kombin',
+      background_color: '#fafafa',
+      surface_color: '#ffffff',
+      text_color: '#1a1a1a',
+      primary_color: '#cc0000',
+      secondary_color: '#1a1a1a'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Toggle mobile menu
+    function toggleMenu() {
+      const navMenu = document.getElementById('navMenu');
+      navMenu.classList.toggle('active');
+    }
+
+    // Handle form submission
+    function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalContent = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Duke dërguar...';
+      submitBtn.disabled = true;
+      
+      setTimeout(() => {
+        submitBtn.innerHTML = '<i class="fas fa-check"></i> Mesazhi u dërgua!';
+        submitBtn.style.background = 'linear-gradient(135deg, #28a745, #1e7e34)';
+        form.reset();
+        
+        setTimeout(() => {
+          submitBtn.innerHTML = originalContent;
+          submitBtn.style.background = '';
+          submitBtn.disabled = false;
+        }, 3000);
+      }, 1500);
+    }
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('active');
+      });
+    });
+
+    // Apply config to UI
+    async function onConfigChange(cfg) {
+      config = { ...defaultConfig, ...cfg };
+      
+      // Update text content
+      document.getElementById('school-name').textContent = config.school_name || defaultConfig.school_name;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      
+      // Update colors
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.querySelector('.app-wrapper').style.backgroundColor = config.background_color || defaultConfig.background_color;
+      
+      // Update primary color elements
+      const primaryElements = document.querySelectorAll('.logo-icon, .program-icon, .contact-item i, .btn-primary');
+      primaryElements.forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${config.primary_color || defaultConfig.primary_color}, #8b0000)`;
+      });
+      
+      // Update underlines
+      document.querySelectorAll('.underline').forEach(el => {
+        el.style.background = `linear-gradient(90deg, ${config.primary_color || defaultConfig.primary_color}, #8b0000)`;
+      });
+      
+      // Update text colors
+      document.querySelectorAll('.section-title h2, .about-text h3, .program-card h3, .news-content h3').forEach(el => {
+        el.style.color = config.text_color || defaultConfig.text_color;
+      });
+      
+      // Update secondary/surface colors
+      document.querySelectorAll('.about, .news, .program-card').forEach(el => {
+        el.style.backgroundColor = config.surface_color || defaultConfig.surface_color;
+      });
+    }
+
+    // Map config to capabilities
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => { cfg.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => cfg.surface_color || defaultConfig.surface_color,
+            set: (value) => { cfg.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => { cfg.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => cfg.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { cfg.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    // Map config to edit panel values
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['school_name', cfg.school_name || defaultConfig.school_name],
+        ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c61bd9904f55c56',t:'MTc2OTc4NDE5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
